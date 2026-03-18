@@ -1,0 +1,79 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Handoff Request",
+      "weight": "Bolder",
+      "size": "Medium",
+      "spacing": "None"
+    },
+    {
+      "type": "TextBlock",
+      "text": "**${sourceTeammate}** wants to hand off to **${targetTeammate}**",
+      "wrap": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "TextBlock",
+      "text": "**Reason**",
+      "weight": "Bolder",
+      "size": "Small",
+      "spacing": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${reason}",
+      "wrap": true,
+      "spacing": "None"
+    },
+    {
+      "type": "TextBlock",
+      "text": "**Shared context**",
+      "weight": "Bolder",
+      "size": "Small",
+      "spacing": "Medium"
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        {
+          "title": "•",
+          "value": "${sharedContext[0]}"
+        }
+      ],
+      "$data": "${sharedContext}"
+    },
+    {
+      "type": "Input.Toggle",
+      "id": "alwaysAllow",
+      "title": "Always allow ${sourceTeammate} → ${targetTeammate}",
+      "value": "false",
+      "spacing": "Medium"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Approve",
+      "style": "positive",
+      "data": {
+        "action": "approve",
+        "handoffId": "${handoffId}",
+        "conversationId": "${conversationId}"
+      }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Decline",
+      "style": "destructive",
+      "data": {
+        "action": "decline",
+        "handoffId": "${handoffId}",
+        "conversationId": "${conversationId}"
+      }
+    }
+  ]
+}
