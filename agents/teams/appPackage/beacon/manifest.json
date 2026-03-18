@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.20/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.20",
+  "id": "${{TEAMS_APP_ID_BEACON}}",
+  "version": "0.0.1",
+  "developer": {
+    "name": "Teams Teammates",
+    "websiteUrl": "https://example.com",
+    "privacyUrl": "https://example.com/privacy",
+    "termsOfUseUrl": "https://example.com/terms"
+  },
+  "name": {
+    "short": "Beacon",
+    "full": "Beacon — Expert Router"
+  },
+  "description": {
+    "short": "Routes queries to the right expert",
+    "full": "Beacon owns the expert routing infrastructure and meta-tooling. It directs your questions to the correct domain expert."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#FFD93D",
+  "bots": [
+    {
+      "botId": "${{CLIENT_ID_BEACON}}",
+      "scopes": ["personal", "team", "groupChat"],
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": ["personal"],
+          "commands": [
+            { "title": "help", "description": "Show available commands" }
+          ]
+        }
+      ]
+    }
+  ],
+  "validDomains": []
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.20/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.20",
+  "id": "${{TEAMS_APP_ID_FORGE}}",
+  "version": "0.0.1",
+  "developer": {
+    "name": "Teams Teammates",
+    "websiteUrl": "https://example.com",
+    "privacyUrl": "https://example.com/privacy",
+    "termsOfUseUrl": "https://example.com/terms"
+  },
+  "name": {
+    "short": "Forge",
+    "full": "Forge — Agent Builder"
+  },
+  "description": {
+    "short": "Builds bots and agents on Teams and Slack",
+    "full": "Forge is the implementation teammate. It consults the expert system to produce correct, idiomatic bot code for Teams and Slack platforms."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#FF6B35",
+  "bots": [
+    {
+      "botId": "${{CLIENT_ID_FORGE}}",
+      "scopes": ["personal", "team", "groupChat"],
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": ["personal"],
+          "commands": [
+            { "title": "help", "description": "Show available commands" }
+          ]
+        }
+      ]
+    }
+  ],
+  "validDomains": []
+}

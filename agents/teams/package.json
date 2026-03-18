@@ -1,0 +1,42 @@
+{
+  "name": "teams-agent",
+  "version": "0.0.1",
+  "private": true,
+  "license": "MIT",
+  "main": "dist/index",
+  "types": "dist/index",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "clean": "npx rimraf ./dist",
+    "build": "npx tsup",
+    "dev:forge": "tsx watch src/bots/forge.ts",
+    "dev:scribe": "tsx watch src/bots/scribe.ts",
+    "dev:beacon": "tsx watch src/bots/beacon.ts",
+    "dev:pipeline": "tsx watch src/bots/pipeline.ts",
+    "dev": "concurrently -n forge,scribe,beacon,pipeline -c blue,green,yellow,magenta \"npm run dev:forge\" \"npm run dev:scribe\" \"npm run dev:beacon\" \"npm run dev:pipeline\"",
+    "start:forge": "node -r dotenv/config dist/bots/forge.js",
+    "start:scribe": "node -r dotenv/config dist/bots/scribe.js",
+    "start:beacon": "node -r dotenv/config dist/bots/beacon.js",
+    "start:pipeline": "node -r dotenv/config dist/bots/pipeline.js"
+  },
+  "dependencies": {
+    "@microsoft/teams.api": "latest",
+    "@microsoft/teams.apps": "latest",
+    "@microsoft/teams.cards": "latest",
+    "@microsoft/teams.common": "latest",
+    "@microsoft/teams.dev": "latest"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.5.4",
+    "@types/ws": "^8.18.1",
+    "concurrently": "^9.1.2",
+    "dotenv": "^16.4.5",
+    "rimraf": "^6.0.1",
+    "tsup": "^8.4.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.4.5"
+  }
+}

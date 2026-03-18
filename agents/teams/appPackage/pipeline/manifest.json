@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.20/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.20",
+  "id": "${{TEAMS_APP_ID_PIPELINE}}",
+  "version": "0.0.1",
+  "developer": {
+    "name": "Teams Teammates",
+    "websiteUrl": "https://example.com",
+    "privacyUrl": "https://example.com/privacy",
+    "termsOfUseUrl": "https://example.com/terms"
+  },
+  "name": {
+    "short": "Pipeline",
+    "full": "Pipeline — Eval & QA"
+  },
+  "description": {
+    "short": "Runs evaluations and quality checks",
+    "full": "Pipeline owns the evaluation harness, expert validation, and quality assurance. It runs pattern compilation, routing accuracy, and completeness checks."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#9B59B6",
+  "bots": [
+    {
+      "botId": "${{CLIENT_ID_PIPELINE}}",
+      "scopes": ["personal", "team", "groupChat"],
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": ["personal"],
+          "commands": [
+            { "title": "help", "description": "Show available commands" }
+          ]
+        }
+      ]
+    }
+  ],
+  "validDomains": []
+}
