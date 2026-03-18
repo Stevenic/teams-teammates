@@ -1,9 +1,9 @@
 /**
- * Teams Teammates Framework — Public API
+ * Teammates for Teams Framework — Public API
  *
  * Usage:
  *
- *   import { createFramework } from '@teams-teammates/framework';
+ *   import { createFramework } from '@teammates-for-teams/framework';
  *
  *   const app = createFramework({
  *     mode: 'single-endpoint',

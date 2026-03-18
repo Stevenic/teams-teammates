@@ -1,8 +1,8 @@
-# Teams Teammates — Project Overview
+# Teammates for Teams — Project Overview
 
 ## Executive Summary
 
-**Teams Teammates** is a TypeScript framework for building multi-agent services on Microsoft Teams. It lets developers define domain-specific AI agents ("teammates") that run behind a shared backend, collaborate through structured handoffs, and leverage an always-available Teams Expert for platform operations.
+**Teammates for Teams** is a TypeScript framework for building multi-agent services on Microsoft Teams. It lets developers define domain-specific AI agents ("teammates") that run behind a shared backend, collaborate through structured handoffs, and leverage an always-available Teams Expert for platform operations.
 
 The framework is powered by the **Microsoft Copilot SDK** for agent orchestration, uses **Azure Drives** for durable production storage, and relies on **Teammates infrastructure** — including the **recall service (powered by Vectra)** — for agent memory and context retrieval.
 
@@ -102,7 +102,7 @@ The framework core (`framework/src/`) has been built with 6 modules, all compili
 ### Developer Experience
 
 ```typescript
-import { createFramework } from '@teams-teammates/framework';
+import { createFramework } from '@teammates-for-teams/framework';
 
 const app = createFramework({
   mode: 'single-endpoint',
@@ -150,7 +150,7 @@ await app.start();
 ## Project Structure
 
 ```
-teams-teammates/
+teammates-for-teams/
 ├── framework/                    # Core runtime (npm package)
 │   └── src/                      # 6 core modules + Teams Expert
 ├── experts/                      # Build-time knowledge (~100 files, 7 domains)

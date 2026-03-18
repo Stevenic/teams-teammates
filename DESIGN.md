@@ -1,4 +1,4 @@
-# Teams Teammates — Design Document
+# Teammates for Teams — Design Document
 
 A framework for building multi-agent services on Microsoft Teams. Developers define domain-specific teammates that run behind a shared backend, with an always-available Teams Expert handling platform operations internally.
 
@@ -112,7 +112,7 @@ Build-time knowledge is never shipped to production. Runtime knowledge is bundle
 ## Directory Structure
 
 ```
-teams-teammates/
+teammates-for-teams/
 ├── framework/                          # Core runtime (npm package)
 │   ├── src/
 │   │   ├── teammate.ts                 # Teammate definition & lifecycle

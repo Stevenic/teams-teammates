@@ -1,4 +1,4 @@
-# Teams Teammates
+# Teammates for Teams
 
 A framework for building multi-agent services on Microsoft Teams. Define domain-specific teammates that collaborate behind a shared backend, with an always-available Teams Expert handling platform operations.
 
